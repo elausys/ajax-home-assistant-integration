@@ -11,8 +11,9 @@
 
 The **AJAX Alarm Gateway by Elausys** integration brings your Ajax security system into Home Assistant:
 arm, disarm and night mode, every area, the detectors, the hub's power faults, the relays and
-sockets (PG outputs) and the virtual inputs, all **locally**, over the LAN, with no Home Assistant
-account in any cloud.
+sockets (PG outputs) and the virtual inputs. Home Assistant talks to the gateway **over your LAN**
+(Modbus-TCP), with no Home Assistant account in any cloud; the gateway itself uses the Ajax secured
+cloud connection to reach your Ajax hub for commands.
 
 It talks to the [**Elausys AJAX-MBTCP**](https://elausys.com/en/products/ajax-modbus-tcp-interface-ajax-mbtcp),
 a DIN-rail gateway that connects an Ethernet Ajax hub (Superior, Fibra or Baseline lines) to

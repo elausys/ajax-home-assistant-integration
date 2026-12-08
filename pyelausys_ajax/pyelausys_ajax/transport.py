@@ -1,8 +1,6 @@
 """The interface a gateway transport implements.
 
-Today's only transport is Modbus-TCP (`modbus.py`), which is polled. A push transport (a local
-TLS-PSK session) would implement the same interface; `poll()` would then return the latest
-state it received.
+Today's only transport is Modbus-TCP (`modbus.py`), which is polled.
 """
 
 from __future__ import annotations
