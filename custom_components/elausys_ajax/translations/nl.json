@@ -1,0 +1,231 @@
+{
+  "config": {
+    "flow_title": "AJAX Alarm Gateway {host}",
+    "step": {
+      "user": {
+        "title": "AJAX Alarm Gateway by Elausys",
+        "description": "Maak verbinding met een AJAX-MBTCP-gateway. De gateway bedient slechts één Modbus-TCP-client tegelijk: sluit eerst andere Modbus-clients af. Beperkt de gateway het clientadres (Modbus-toegang op de instellingenpagina), sta dan het adres van Home Assistant toe.",
+        "data": {
+          "host": "Host",
+          "port": "Poort",
+          "unit": "Modbus-unit-ID"
+        },
+        "data_description": {
+          "host": "IP-adres of hostnaam van de gateway.",
+          "port": "Modbus-TCP-poort van de gateway. Standaard is 502.",
+          "unit": "Modbus-unit-ID waarop de gateway antwoordt. Standaard is 1."
+        }
+      },
+      "discovery_confirm": {
+        "title": "AJAX Alarm Gateway by Elausys",
+        "description": "Gateway gevonden op {host}. Controleer de Modbus-instellingen.",
+        "data": {
+          "port": "Poort",
+          "unit": "Modbus-unit-ID"
+        },
+        "data_description": {
+          "port": "Modbus-TCP-poort van de gateway. Standaard is 502.",
+          "unit": "Modbus-unit-ID waarop de gateway antwoordt. Standaard is 1."
+        }
+      },
+      "reconfigure": {
+        "title": "AJAX Alarm Gateway by Elausys",
+        "data": {
+          "host": "Host",
+          "port": "Poort",
+          "unit": "Modbus-unit-ID"
+        },
+        "data_description": {
+          "host": "IP-adres of hostnaam van de gateway.",
+          "port": "Modbus-TCP-poort van de gateway. Standaard is 502.",
+          "unit": "Modbus-unit-ID waarop de gateway antwoordt. Standaard is 1."
+        }
+      },
+      "mode": {
+        "title": "Alarmpanelen",
+        "description": "De gateway heeft altijd een paneel voor het hele systeem. Met partities aan krijgt elk gekozen gebied ook een eigen paneel.",
+        "data": {
+          "mode": "Modus"
+        },
+        "data_description": {
+          "mode": "Gebruik partities als de Ajax-hub in groepen is verdeeld die u afzonderlijk inschakelt."
+        }
+      },
+      "areas": {
+        "title": "Gebieden",
+        "description": "Gebieden zijn de Ajax-groepen 1 tot 4, in de volgorde van de Ajax-app.",
+        "data": {
+          "areas": "Gebieden"
+        },
+        "data_description": {
+          "areas": "De gebieden die een eigen paneel en alarmsensoren krijgen."
+        }
+      },
+      "zones": {
+        "title": "Zones",
+        "description": "De gateway kan niet melden welke zones bestaan: kies de detectoren die u als sensor wilt.",
+        "data": {
+          "zones": "Zones"
+        },
+        "data_description": {
+          "zones": "De detectoren die binaire sensoren worden."
+        }
+      },
+      "zone_types": {
+        "title": "Zonetypes",
+        "description": "Het type bepaalt het pictogram en de benaming van de sensor."
+      },
+      "io": {
+        "title": "Uitgangen en virtuele ingangen",
+        "description": "Een PG-uitgang schakelt het Ajax-apparaat dat eraan is toegewezen op de apparatenpagina van de gateway. Een PG-kanaal dat aan een cameragebeurtenis is toegewezen, meldt die in plaats daarvan. Een virtuele ingang voert de daar toegewezen actie uit.",
+        "data": {
+          "pgs": "PG-uitgangen",
+          "cameras": "Cameragebeurtenissen",
+          "vis": "Virtuele ingangen"
+        },
+        "data_description": {
+          "pgs": "De PG-kanalen die aan een Ajax-schakelaar (relais, stopcontact) zijn toegewezen. Ze worden schakelaars.",
+          "cameras": "De PG-kanalen die op de gateway aan een cameragebeurtenis zijn toegewezen. Ze worden bewegingssensoren die aan zijn zolang de gebeurtenis duurt. Een hier gekozen kanaal is geen schakelaar.",
+          "vis": "De virtuele ingangen die knoppen worden."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De gateway is niet bereikbaar. Controleer het adres, de Modbus-poort, het toegestane clientadres op de gateway en of er geen andere Modbus-client verbonden is.",
+      "unknown": "Onverwachte fout"
+    },
+    "abort": {
+      "already_configured": "Apparaat is al geconfigureerd",
+      "already_in_progress": "De configuratie is al bezig",
+      "reconfigure_successful": "Herconfiguratie geslaagd"
+    }
+  },
+  "options": {
+    "step": {
+      "mode": {
+        "title": "Alarmpanelen",
+        "description": "De gateway heeft altijd een paneel voor het hele systeem. Met partities aan krijgt elk gekozen gebied ook een eigen paneel.",
+        "data": {
+          "mode": "Modus"
+        },
+        "data_description": {
+          "mode": "Gebruik partities als de Ajax-hub in groepen is verdeeld die u afzonderlijk inschakelt."
+        }
+      },
+      "areas": {
+        "title": "Gebieden",
+        "data": {
+          "areas": "Gebieden"
+        },
+        "data_description": {
+          "areas": "De gebieden die een eigen paneel en alarmsensoren krijgen."
+        }
+      },
+      "zones": {
+        "title": "Zones",
+        "data": {
+          "zones": "Zones"
+        },
+        "data_description": {
+          "zones": "De detectoren die binaire sensoren worden."
+        }
+      },
+      "zone_types": {
+        "title": "Zonetypes"
+      },
+      "io": {
+        "title": "Uitgangen en virtuele ingangen",
+        "data": {
+          "pgs": "PG-uitgangen",
+          "cameras": "Cameragebeurtenissen",
+          "vis": "Virtuele ingangen"
+        },
+        "data_description": {
+          "pgs": "De PG-kanalen die aan een Ajax-schakelaar (relais, stopcontact) zijn toegewezen. Ze worden schakelaars.",
+          "cameras": "De PG-kanalen die op de gateway aan een cameragebeurtenis zijn toegewezen. Ze worden bewegingssensoren die aan zijn zolang de gebeurtenis duurt. Een hier gekozen kanaal is geen schakelaar.",
+          "vis": "De virtuele ingangen die knoppen worden."
+        }
+      }
+    },
+    "abort": {
+      "not_loaded": "De integratie draait niet: herstel eerst de verbinding."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "single": "Eén alarmpaneel voor het hele systeem",
+        "partitions": "Eén paneel per gebied, plus het hele systeem"
+      }
+    },
+    "zone_class": {
+      "options": {
+        "motion": "Beweging",
+        "door": "Deur",
+        "window": "Raam",
+        "smoke": "Rook",
+        "other": "Overig"
+      }
+    }
+  },
+  "device": {
+    "area": {
+      "name": "Gebied {number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "zone": {
+        "name": "Zone {number}"
+      },
+      "fire": {
+        "name": "Brand"
+      },
+      "intrusion": {
+        "name": "Inbraak"
+      },
+      "panic": {
+        "name": "Paniek"
+      },
+      "siren": {
+        "name": "Sirene"
+      },
+      "ac_fault": {
+        "name": "Netstoring"
+      },
+      "battery_fault": {
+        "name": "Batterijstoring"
+      },
+      "camera_event": {
+        "name": "Cameragebeurtenis {number}"
+      }
+    },
+    "button": {
+      "virtual_input": {
+        "name": "Virtuele ingang {number}"
+      }
+    },
+    "switch": {
+      "pg_output": {
+        "name": "PG-uitgang {number}"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Kan geen verbinding maken met de gateway op {host}"
+    },
+    "write_disabled": {
+      "message": "De gateway weigert opdrachten: schakel in de Modbus-instellingen van de gateway het schrijven van coils in"
+    },
+    "command_failed": {
+      "message": "De gateway heeft de opdracht niet geaccepteerd: {error}"
+    }
+  },
+  "issues": {
+    "write_disabled": {
+      "title": "De gateway weigert opdrachten",
+      "description": "De AJAX Alarm Gateway op {host} heeft een opdracht geweigerd omdat het schrijven van coils uit staat. Open de instellingenpagina van de gateway, schakel in het Modbus-gedeelte het schrijven van coils in en sla op. Het probleem verdwijnt na de volgende geslaagde opdracht."
+    }
+  }
+}

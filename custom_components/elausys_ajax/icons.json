@@ -1,0 +1,31 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "intrusion": {
+        "default": "mdi:shield-home-outline",
+        "state": {
+          "on": "mdi:shield-alert"
+        }
+      },
+      "panic": {
+        "default": "mdi:alarm-light-outline",
+        "state": {
+          "on": "mdi:alarm-light"
+        }
+      }
+    },
+    "button": {
+      "virtual_input": {
+        "default": "mdi:gesture-tap-button"
+      }
+    },
+    "switch": {
+      "pg_output": {
+        "default": "mdi:toggle-switch-variant-off",
+        "state": {
+          "on": "mdi:toggle-switch-variant"
+        }
+      }
+    }
+  }
+}

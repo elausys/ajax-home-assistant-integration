@@ -1,0 +1,231 @@
+{
+  "config": {
+    "flow_title": "AJAX Alarm Gateway {host}",
+    "step": {
+      "user": {
+        "title": "AJAX Alarm Gateway by Elausys",
+        "description": "Connect to an AJAX-MBTCP gateway. The gateway serves one Modbus-TCP client at a time: close other Modbus clients first. If the gateway restricts the client address (Modbus access on its settings page), allow Home Assistant's address.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit": "Modbus unit ID"
+        },
+        "data_description": {
+          "host": "IP address or host name of the gateway.",
+          "port": "Modbus-TCP port of the gateway. The default is 502.",
+          "unit": "Modbus unit ID the gateway answers to. The default is 1."
+        }
+      },
+      "discovery_confirm": {
+        "title": "AJAX Alarm Gateway by Elausys",
+        "description": "Found a gateway at {host}. Check the Modbus settings.",
+        "data": {
+          "port": "Port",
+          "unit": "Modbus unit ID"
+        },
+        "data_description": {
+          "port": "Modbus-TCP port of the gateway. The default is 502.",
+          "unit": "Modbus unit ID the gateway answers to. The default is 1."
+        }
+      },
+      "reconfigure": {
+        "title": "AJAX Alarm Gateway by Elausys",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit": "Modbus unit ID"
+        },
+        "data_description": {
+          "host": "IP address or host name of the gateway.",
+          "port": "Modbus-TCP port of the gateway. The default is 502.",
+          "unit": "Modbus unit ID the gateway answers to. The default is 1."
+        }
+      },
+      "mode": {
+        "title": "Alarm panels",
+        "description": "The gateway always has a panel for the whole system. With partitions on, every selected area also gets its own panel.",
+        "data": {
+          "mode": "Mode"
+        },
+        "data_description": {
+          "mode": "Use partitions if the Ajax hub is split into groups that you arm separately."
+        }
+      },
+      "areas": {
+        "title": "Areas",
+        "description": "Areas are the Ajax groups 1 to 4, in the order of the Ajax app.",
+        "data": {
+          "areas": "Areas"
+        },
+        "data_description": {
+          "areas": "The areas that get their own panel and alarm sensors."
+        }
+      },
+      "zones": {
+        "title": "Zones",
+        "description": "The gateway cannot tell which zones exist: select the detectors you want as sensors.",
+        "data": {
+          "zones": "Zones"
+        },
+        "data_description": {
+          "zones": "The detectors that become binary sensors."
+        }
+      },
+      "zone_types": {
+        "title": "Zone types",
+        "description": "The type sets the icon and the wording of the sensor."
+      },
+      "io": {
+        "title": "Outputs and virtual inputs",
+        "description": "A PG output switches the Ajax device assigned to it on the gateway's Devices page. A PG channel assigned to a camera event reports it instead. A virtual input runs the action assigned to it there.",
+        "data": {
+          "pgs": "PG outputs",
+          "cameras": "Camera events",
+          "vis": "Virtual inputs"
+        },
+        "data_description": {
+          "pgs": "The PG channels assigned to an Ajax switch (relay, socket). They become switches.",
+          "cameras": "The PG channels assigned to a camera event on the gateway. They become motion sensors that are on while the event lasts. A channel chosen here is not a switch.",
+          "vis": "The virtual inputs that become buttons."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the gateway. Check the address, the Modbus port, the allowed client address on the gateway, and that no other Modbus client is connected.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "already_in_progress": "Configuration flow is already in progress",
+      "reconfigure_successful": "Re-configuration was successful"
+    }
+  },
+  "options": {
+    "step": {
+      "mode": {
+        "title": "Alarm panels",
+        "description": "The gateway always has a panel for the whole system. With partitions on, every selected area also gets its own panel.",
+        "data": {
+          "mode": "Mode"
+        },
+        "data_description": {
+          "mode": "Use partitions if the Ajax hub is split into groups that you arm separately."
+        }
+      },
+      "areas": {
+        "title": "Areas",
+        "data": {
+          "areas": "Areas"
+        },
+        "data_description": {
+          "areas": "The areas that get their own panel and alarm sensors."
+        }
+      },
+      "zones": {
+        "title": "Zones",
+        "data": {
+          "zones": "Zones"
+        },
+        "data_description": {
+          "zones": "The detectors that become binary sensors."
+        }
+      },
+      "zone_types": {
+        "title": "Zone types"
+      },
+      "io": {
+        "title": "Outputs and virtual inputs",
+        "data": {
+          "pgs": "PG outputs",
+          "cameras": "Camera events",
+          "vis": "Virtual inputs"
+        },
+        "data_description": {
+          "pgs": "The PG channels assigned to an Ajax switch (relay, socket). They become switches.",
+          "cameras": "The PG channels assigned to a camera event on the gateway. They become motion sensors that are on while the event lasts. A channel chosen here is not a switch.",
+          "vis": "The virtual inputs that become buttons."
+        }
+      }
+    },
+    "abort": {
+      "not_loaded": "The integration is not running: fix the connection first."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "single": "One alarm panel for the whole system",
+        "partitions": "One panel per area, plus the whole system"
+      }
+    },
+    "zone_class": {
+      "options": {
+        "motion": "Motion",
+        "door": "Door",
+        "window": "Window",
+        "smoke": "Smoke",
+        "other": "Other"
+      }
+    }
+  },
+  "device": {
+    "area": {
+      "name": "Area {number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "zone": {
+        "name": "Zone {number}"
+      },
+      "fire": {
+        "name": "Fire"
+      },
+      "intrusion": {
+        "name": "Intrusion"
+      },
+      "panic": {
+        "name": "Panic"
+      },
+      "siren": {
+        "name": "Siren"
+      },
+      "ac_fault": {
+        "name": "Mains fault"
+      },
+      "battery_fault": {
+        "name": "Battery fault"
+      },
+      "camera_event": {
+        "name": "Camera event {number}"
+      }
+    },
+    "button": {
+      "virtual_input": {
+        "name": "Virtual input {number}"
+      }
+    },
+    "switch": {
+      "pg_output": {
+        "name": "PG output {number}"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Cannot connect to the gateway at {host}"
+    },
+    "write_disabled": {
+      "message": "The gateway refuses commands: turn on coil writes in the Modbus settings of the gateway"
+    },
+    "command_failed": {
+      "message": "The gateway did not accept the command: {error}"
+    }
+  },
+  "issues": {
+    "write_disabled": {
+      "title": "The gateway refuses commands",
+      "description": "The AJAX Alarm Gateway at {host} refused a command because coil writes are off. Open the gateway's settings page, turn on coil writes in the Modbus section, and save. The issue goes away after the next command that succeeds."
+    }
+  }
+}

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyelausys-ajax"
+version = "1.0.0"
+description = "Async client for the Elausys AJAX gateways (Modbus-TCP)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Elausys" }]
+keywords = ["elausys", "ajax", "alarm", "modbus", "home-assistant"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.elausys.com"
+Repository = "https://github.com/elausys/ajax-home-assistant-integration"
+Issues = "https://github.com/elausys/ajax-home-assistant-integration/issues"
+
+[tool.setuptools]
+packages = ["pyelausys_ajax"]
+
+[tool.setuptools.package-data]
+pyelausys_ajax = ["py.typed"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["pyelausys_ajax"]

@@ -1,0 +1,169 @@
+rules:
+  # Bronze
+  action-setup:
+    status: exempt
+    comment: The integration registers no actions of its own; entities use the standard services.
+  appropriate-polling:
+    status: done
+    comment: >-
+      One request every 3 s (UPDATE_INTERVAL in coordinator.py). It is not a user option: the
+      gateway has no push over Modbus and an alarm state is worth reading often.
+  brands:
+    status: done
+    comment: >-
+      icon.png (256 px) and icon@2x.png (512 px) in custom_components/elausys_ajax/brand/, served
+      by Home Assistant 2026.3 or later without the brands repository.
+  common-modules:
+    status: done
+    comment: coordinator.py holds the coordinator, entity.py the base entity.
+  config-flow:
+    status: done
+  config-flow-test-coverage:
+    status: done
+    comment: tests/test_config_flow.py and tests/test_options.py cover config_flow.py at 100 %.
+  dependency-transparency:
+    status: done
+    comment: >-
+      pyelausys-ajax is published on PyPI from this public repository by CI
+      (.github/workflows/publish-library.yml), with a tag for each version.
+  docs-actions:
+    status: exempt
+    comment: The integration adds no actions of its own.
+  docs-conditions:
+    status: exempt
+    comment: The integration defines no conditions.
+  docs-high-level-description:
+    status: done
+    comment: docs/elausys_ajax.md, "Introduction".
+  docs-installation-instructions:
+    status: done
+    comment: docs/elausys_ajax.md, "Prerequisites" and "Set up".
+  docs-removal-instructions:
+    status: done
+    comment: docs/elausys_ajax.md, "Removing the integration".
+  docs-triggers:
+    status: exempt
+    comment: The integration defines no triggers.
+  entity-event-setup:
+    status: exempt
+    comment: Entities are CoordinatorEntity subclasses and subscribe to nothing else.
+  entity-unique-id:
+    status: done
+  has-entity-name:
+    status: done
+  runtime-data:
+    status: done
+  test-before-configure:
+    status: done
+  test-before-setup:
+    status: done
+    comment: The coordinator raises ConfigEntryNotReady when the gateway cannot be reached.
+  unique-config-entry:
+    status: done
+    comment: >-
+      A discovered gateway is identified by its MAC address, one added by hand by host and port
+      (Modbus offers no serial number); an address that is already configured is refused.
+
+  # Silver
+  action-exceptions:
+    status: done
+    comment: Commands raise HomeAssistantError with a translated message.
+  config-entry-unloading:
+    status: done
+  docs-configuration-parameters:
+    status: done
+    comment: docs/elausys_ajax.md, "Configuration options".
+  docs-installation-parameters:
+    status: done
+    comment: docs/elausys_ajax.md, "Set up".
+  entity-unavailable:
+    status: done
+    comment: CoordinatorEntity; every entity is unavailable while the gateway cannot be read.
+  integration-owner:
+    status: done
+    comment: manifest.json "codeowners" names the Elausys GitHub organisation.
+  log-when-unavailable:
+    status: done
+    comment: The DataUpdateCoordinator logs the loss once and the recovery once.
+  parallel-updates:
+    status: done
+    comment: 0 for the read-only binary sensors, 1 for platforms that send commands.
+  reauthentication-flow:
+    status: exempt
+    comment: The gateway's Modbus-TCP server has no authentication.
+  test-coverage:
+    status: done
+    comment: 100 % of every module (pytest --cov=custom_components.elausys_ajax).
+
+  # Gold
+  devices:
+    status: done
+  diagnostics:
+    status: done
+  discovery:
+    status: done
+    comment: >-
+      DHCP, on the hostname elausys-ajax-*. A gateway that does not announce it is added by hand.
+  discovery-update-info:
+    status: done
+    comment: The address of a gateway known by its MAC is updated from the DHCP discovery.
+  docs-data-update:
+    status: done
+    comment: docs/elausys_ajax.md, "Data updates".
+  docs-examples:
+    status: done
+    comment: docs/elausys_ajax.md, "Automation examples".
+  docs-known-limitations:
+    status: done
+    comment: docs/elausys_ajax.md, "Known limitations".
+  docs-supported-devices:
+    status: done
+    comment: docs/elausys_ajax.md, "Supported devices".
+  docs-supported-functions:
+    status: done
+    comment: docs/elausys_ajax.md, "Supported functions".
+  docs-troubleshooting:
+    status: done
+    comment: docs/elausys_ajax.md, "Troubleshooting".
+  docs-use-cases:
+    status: done
+    comment: docs/elausys_ajax.md, "Use cases".
+  dynamic-devices:
+    status: exempt
+    comment: >-
+      The gateway has a fixed set of areas, zones and outputs; the user chooses which become
+      entities in the options flow.
+  entity-category:
+    status: done
+  entity-device-class:
+    status: done
+  entity-disabled-by-default:
+    status: done
+    comment: The siren sensors are disabled by default.
+  entity-translations:
+    status: done
+  exception-translations:
+    status: done
+  icon-translations:
+    status: done
+  reconfiguration-flow:
+    status: done
+  repair-issues:
+    status: done
+    comment: A command refused because coil writes are off raises a repair issue.
+  stale-devices:
+    status: done
+    comment: The device of a deselected area is removed, and can be deleted by the user.
+
+  # Platinum
+  async-dependency:
+    status: done
+    comment: pyelausys-ajax is built on asyncio.
+  inject-websession:
+    status: exempt
+    comment: The library speaks Modbus-TCP; it makes no HTTP request.
+  strict-typing:
+    status: done
+    comment: >-
+      The library ships py.typed and both packages pass mypy --strict (mypy.ini,
+      pyelausys_ajax/pyproject.toml). The .strict-typing entry applies only in Home Assistant Core.

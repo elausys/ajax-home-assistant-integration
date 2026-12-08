@@ -1,0 +1,231 @@
+{
+  "config": {
+    "flow_title": "AJAX Alarm Gateway {host}",
+    "step": {
+      "user": {
+        "title": "AJAX Alarm Gateway by Elausys",
+        "description": "Mit einem AJAX-MBTCP-Gateway verbinden. Das Gateway bedient nur einen Modbus-TCP-Client gleichzeitig: Schließen Sie zuerst andere Modbus-Clients. Wenn das Gateway die Client-Adresse beschränkt (Modbus-Zugriff auf seiner Einstellungsseite), erlauben Sie die Adresse von Home Assistant.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit": "Modbus-Unit-ID"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname des Gateways.",
+          "port": "Modbus-TCP-Port des Gateways. Standard ist 502.",
+          "unit": "Modbus-Unit-ID, auf die das Gateway antwortet. Standard ist 1."
+        }
+      },
+      "discovery_confirm": {
+        "title": "AJAX Alarm Gateway by Elausys",
+        "description": "Gateway bei {host} gefunden. Prüfen Sie die Modbus-Einstellungen.",
+        "data": {
+          "port": "Port",
+          "unit": "Modbus-Unit-ID"
+        },
+        "data_description": {
+          "port": "Modbus-TCP-Port des Gateways. Standard ist 502.",
+          "unit": "Modbus-Unit-ID, auf die das Gateway antwortet. Standard ist 1."
+        }
+      },
+      "reconfigure": {
+        "title": "AJAX Alarm Gateway by Elausys",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit": "Modbus-Unit-ID"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname des Gateways.",
+          "port": "Modbus-TCP-Port des Gateways. Standard ist 502.",
+          "unit": "Modbus-Unit-ID, auf die das Gateway antwortet. Standard ist 1."
+        }
+      },
+      "mode": {
+        "title": "Alarmzentralen",
+        "description": "Das Gateway hat immer eine Zentrale für das gesamte System. Bei aktivierten Partitionen erhält zusätzlich jeder ausgewählte Bereich eine eigene Zentrale.",
+        "data": {
+          "mode": "Modus"
+        },
+        "data_description": {
+          "mode": "Verwenden Sie Partitionen, wenn die Ajax-Zentrale in Gruppen aufgeteilt ist, die Sie getrennt scharfschalten."
+        }
+      },
+      "areas": {
+        "title": "Bereiche",
+        "description": "Bereiche sind die Ajax-Gruppen 1 bis 4, in der Reihenfolge der Ajax-App.",
+        "data": {
+          "areas": "Bereiche"
+        },
+        "data_description": {
+          "areas": "Die Bereiche, die eine eigene Zentrale und eigene Alarmsensoren erhalten."
+        }
+      },
+      "zones": {
+        "title": "Zonen",
+        "description": "Das Gateway kann nicht melden, welche Zonen existieren: Wählen Sie die Melder, die als Sensoren erscheinen sollen.",
+        "data": {
+          "zones": "Zonen"
+        },
+        "data_description": {
+          "zones": "Die Melder, die zu Binärsensoren werden."
+        }
+      },
+      "zone_types": {
+        "title": "Zonentypen",
+        "description": "Der Typ bestimmt das Symbol und die Bezeichnung des Sensors."
+      },
+      "io": {
+        "title": "Ausgänge und virtuelle Eingänge",
+        "description": "Ein PG-Ausgang schaltet das Ajax-Gerät, das ihm auf der Geräteseite des Gateways zugewiesen ist. Ein PG-Kanal, der einem Kameraereignis zugewiesen ist, meldet dieses stattdessen. Ein virtueller Eingang führt die dort zugewiesene Aktion aus.",
+        "data": {
+          "pgs": "PG-Ausgänge",
+          "cameras": "Kameraereignisse",
+          "vis": "Virtuelle Eingänge"
+        },
+        "data_description": {
+          "pgs": "Die PG-Kanäle, die einem Ajax-Schalter (Relais, Steckdose) zugewiesen sind. Sie werden zu Schaltern.",
+          "cameras": "Die PG-Kanäle, die auf dem Gateway einem Kameraereignis zugewiesen sind. Sie werden zu Bewegungssensoren, die während des Ereignisses an sind. Ein hier gewählter Kanal ist kein Schalter.",
+          "vis": "Die virtuellen Eingänge, die zu Tasten werden."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Das Gateway ist nicht erreichbar. Prüfen Sie die Adresse, den Modbus-Port, die erlaubte Client-Adresse am Gateway und dass kein anderer Modbus-Client verbunden ist.",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "abort": {
+      "already_configured": "Das Gerät ist bereits konfiguriert",
+      "already_in_progress": "Die Konfiguration wird bereits durchgeführt",
+      "reconfigure_successful": "Die Neukonfiguration war erfolgreich"
+    }
+  },
+  "options": {
+    "step": {
+      "mode": {
+        "title": "Alarmzentralen",
+        "description": "Das Gateway hat immer eine Zentrale für das gesamte System. Bei aktivierten Partitionen erhält zusätzlich jeder ausgewählte Bereich eine eigene Zentrale.",
+        "data": {
+          "mode": "Modus"
+        },
+        "data_description": {
+          "mode": "Verwenden Sie Partitionen, wenn die Ajax-Zentrale in Gruppen aufgeteilt ist, die Sie getrennt scharfschalten."
+        }
+      },
+      "areas": {
+        "title": "Bereiche",
+        "data": {
+          "areas": "Bereiche"
+        },
+        "data_description": {
+          "areas": "Die Bereiche, die eine eigene Zentrale und eigene Alarmsensoren erhalten."
+        }
+      },
+      "zones": {
+        "title": "Zonen",
+        "data": {
+          "zones": "Zonen"
+        },
+        "data_description": {
+          "zones": "Die Melder, die zu Binärsensoren werden."
+        }
+      },
+      "zone_types": {
+        "title": "Zonentypen"
+      },
+      "io": {
+        "title": "Ausgänge und virtuelle Eingänge",
+        "data": {
+          "pgs": "PG-Ausgänge",
+          "cameras": "Kameraereignisse",
+          "vis": "Virtuelle Eingänge"
+        },
+        "data_description": {
+          "pgs": "Die PG-Kanäle, die einem Ajax-Schalter (Relais, Steckdose) zugewiesen sind. Sie werden zu Schaltern.",
+          "cameras": "Die PG-Kanäle, die auf dem Gateway einem Kameraereignis zugewiesen sind. Sie werden zu Bewegungssensoren, die während des Ereignisses an sind. Ein hier gewählter Kanal ist kein Schalter.",
+          "vis": "Die virtuellen Eingänge, die zu Tasten werden."
+        }
+      }
+    },
+    "abort": {
+      "not_loaded": "Die Integration läuft nicht: Beheben Sie zuerst die Verbindung."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "single": "Eine Alarmzentrale für das gesamte System",
+        "partitions": "Eine Zentrale pro Bereich, plus das gesamte System"
+      }
+    },
+    "zone_class": {
+      "options": {
+        "motion": "Bewegung",
+        "door": "Tür",
+        "window": "Fenster",
+        "smoke": "Rauch",
+        "other": "Sonstiges"
+      }
+    }
+  },
+  "device": {
+    "area": {
+      "name": "Bereich {number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "zone": {
+        "name": "Zone {number}"
+      },
+      "fire": {
+        "name": "Feuer"
+      },
+      "intrusion": {
+        "name": "Einbruch"
+      },
+      "panic": {
+        "name": "Panik"
+      },
+      "siren": {
+        "name": "Sirene"
+      },
+      "ac_fault": {
+        "name": "Netzausfall"
+      },
+      "battery_fault": {
+        "name": "Batteriefehler"
+      },
+      "camera_event": {
+        "name": "Kameraereignis {number}"
+      }
+    },
+    "button": {
+      "virtual_input": {
+        "name": "Virtueller Eingang {number}"
+      }
+    },
+    "switch": {
+      "pg_output": {
+        "name": "PG-Ausgang {number}"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Verbindung zum Gateway unter {host} nicht möglich"
+    },
+    "write_disabled": {
+      "message": "Das Gateway lehnt Befehle ab: Aktivieren Sie in den Modbus-Einstellungen des Gateways die Coil-Schreibzugriffe"
+    },
+    "command_failed": {
+      "message": "Das Gateway hat den Befehl nicht akzeptiert: {error}"
+    }
+  },
+  "issues": {
+    "write_disabled": {
+      "title": "Das Gateway lehnt Befehle ab",
+      "description": "Das AJAX Alarm Gateway unter {host} hat einen Befehl abgelehnt, weil Coil-Schreibzugriffe ausgeschaltet sind. Öffnen Sie die Einstellungsseite des Gateways, aktivieren Sie im Modbus-Bereich die Coil-Schreibzugriffe und speichern Sie. Das Problem verschwindet nach dem nächsten erfolgreichen Befehl."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "domain": "elausys_ajax",
+  "name": "AJAX Alarm Gateway by Elausys",
+  "codeowners": ["@elausys"],
+  "config_flow": true,
+  "dhcp": [{ "hostname": "elausys-ajax-*", "registered_devices": true }],
+  "documentation": "https://github.com/elausys/ajax-home-assistant-integration",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/elausys/ajax-home-assistant-integration/issues",
+  "loggers": ["pyelausys_ajax"],
+  "requirements": ["pyelausys-ajax==1.0.0"],
+  "version": "1.0.0"
+}

@@ -1,0 +1,231 @@
+{
+  "config": {
+    "flow_title": "AJAX Alarm Gateway {host}",
+    "step": {
+      "user": {
+        "title": "AJAX Alarm Gateway by Elausys",
+        "description": "Connexion à une passerelle AJAX-MBTCP. La passerelle ne sert qu'un seul client Modbus-TCP à la fois : fermez d'abord les autres clients Modbus. Si la passerelle restreint l'adresse du client (accès Modbus dans sa page de réglages), autorisez l'adresse de Home Assistant.",
+        "data": {
+          "host": "Hôte",
+          "port": "Port",
+          "unit": "ID d'unité Modbus"
+        },
+        "data_description": {
+          "host": "Adresse IP ou nom d'hôte de la passerelle.",
+          "port": "Port Modbus-TCP de la passerelle. La valeur par défaut est 502.",
+          "unit": "ID d'unité Modbus à laquelle la passerelle répond. La valeur par défaut est 1."
+        }
+      },
+      "discovery_confirm": {
+        "title": "AJAX Alarm Gateway by Elausys",
+        "description": "Passerelle trouvée à l'adresse {host}. Vérifiez les réglages Modbus.",
+        "data": {
+          "port": "Port",
+          "unit": "ID d'unité Modbus"
+        },
+        "data_description": {
+          "port": "Port Modbus-TCP de la passerelle. La valeur par défaut est 502.",
+          "unit": "ID d'unité Modbus à laquelle la passerelle répond. La valeur par défaut est 1."
+        }
+      },
+      "reconfigure": {
+        "title": "AJAX Alarm Gateway by Elausys",
+        "data": {
+          "host": "Hôte",
+          "port": "Port",
+          "unit": "ID d'unité Modbus"
+        },
+        "data_description": {
+          "host": "Adresse IP ou nom d'hôte de la passerelle.",
+          "port": "Port Modbus-TCP de la passerelle. La valeur par défaut est 502.",
+          "unit": "ID d'unité Modbus à laquelle la passerelle répond. La valeur par défaut est 1."
+        }
+      },
+      "mode": {
+        "title": "Centrales d'alarme",
+        "description": "La passerelle dispose toujours d'une centrale pour l'ensemble du système. Avec les partitions activées, chaque partition choisie a aussi sa propre centrale.",
+        "data": {
+          "mode": "Mode"
+        },
+        "data_description": {
+          "mode": "Utilisez les partitions si le hub Ajax est divisé en groupes que vous armez séparément."
+        }
+      },
+      "areas": {
+        "title": "Partitions",
+        "description": "Les partitions sont les groupes Ajax 1 à 4, dans l'ordre de l'application Ajax.",
+        "data": {
+          "areas": "Partitions"
+        },
+        "data_description": {
+          "areas": "Les partitions qui ont leur propre centrale et leurs propres capteurs d'alarme."
+        }
+      },
+      "zones": {
+        "title": "Zones",
+        "description": "La passerelle ne peut pas indiquer quelles zones existent : sélectionnez les détecteurs que vous voulez comme capteurs.",
+        "data": {
+          "zones": "Zones"
+        },
+        "data_description": {
+          "zones": "Les détecteurs qui deviennent des capteurs binaires."
+        }
+      },
+      "zone_types": {
+        "title": "Types de zone",
+        "description": "Le type détermine l'icône et le libellé du capteur."
+      },
+      "io": {
+        "title": "Sorties et entrées virtuelles",
+        "description": "Une sortie PG commande l'appareil Ajax qui lui est affecté sur la page Appareils de la passerelle. Un canal PG affecté à un événement caméra le signale à la place. Une entrée virtuelle exécute l'action qui lui est affectée.",
+        "data": {
+          "pgs": "Sorties PG",
+          "cameras": "Événements caméra",
+          "vis": "Entrées virtuelles"
+        },
+        "data_description": {
+          "pgs": "Les canaux PG affectés à un interrupteur Ajax (relais, prise). Ils deviennent des interrupteurs.",
+          "cameras": "Les canaux PG affectés à un événement caméra sur la passerelle. Ils deviennent des capteurs de mouvement actifs pendant la durée de l'événement. Un canal choisi ici n'est pas un interrupteur.",
+          "vis": "Les entrées virtuelles qui deviennent des boutons."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de joindre la passerelle. Vérifiez l'adresse, le port Modbus, l'adresse de client autorisée sur la passerelle et qu'aucun autre client Modbus n'est connecté.",
+      "unknown": "Erreur inattendue"
+    },
+    "abort": {
+      "already_configured": "L'appareil est déjà configuré",
+      "already_in_progress": "La configuration est déjà en cours",
+      "reconfigure_successful": "La reconfiguration a réussi"
+    }
+  },
+  "options": {
+    "step": {
+      "mode": {
+        "title": "Centrales d'alarme",
+        "description": "La passerelle dispose toujours d'une centrale pour l'ensemble du système. Avec les partitions activées, chaque partition choisie a aussi sa propre centrale.",
+        "data": {
+          "mode": "Mode"
+        },
+        "data_description": {
+          "mode": "Utilisez les partitions si le hub Ajax est divisé en groupes que vous armez séparément."
+        }
+      },
+      "areas": {
+        "title": "Partitions",
+        "data": {
+          "areas": "Partitions"
+        },
+        "data_description": {
+          "areas": "Les partitions qui ont leur propre centrale et leurs propres capteurs d'alarme."
+        }
+      },
+      "zones": {
+        "title": "Zones",
+        "data": {
+          "zones": "Zones"
+        },
+        "data_description": {
+          "zones": "Les détecteurs qui deviennent des capteurs binaires."
+        }
+      },
+      "zone_types": {
+        "title": "Types de zone"
+      },
+      "io": {
+        "title": "Sorties et entrées virtuelles",
+        "data": {
+          "pgs": "Sorties PG",
+          "cameras": "Événements caméra",
+          "vis": "Entrées virtuelles"
+        },
+        "data_description": {
+          "pgs": "Les canaux PG affectés à un interrupteur Ajax (relais, prise). Ils deviennent des interrupteurs.",
+          "cameras": "Les canaux PG affectés à un événement caméra sur la passerelle. Ils deviennent des capteurs de mouvement actifs pendant la durée de l'événement. Un canal choisi ici n'est pas un interrupteur.",
+          "vis": "Les entrées virtuelles qui deviennent des boutons."
+        }
+      }
+    },
+    "abort": {
+      "not_loaded": "L'intégration ne fonctionne pas : rétablissez d'abord la connexion."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "single": "Une centrale d'alarme pour l'ensemble du système",
+        "partitions": "Une centrale par partition, plus l'ensemble du système"
+      }
+    },
+    "zone_class": {
+      "options": {
+        "motion": "Mouvement",
+        "door": "Porte",
+        "window": "Fenêtre",
+        "smoke": "Fumée",
+        "other": "Autre"
+      }
+    }
+  },
+  "device": {
+    "area": {
+      "name": "Partition {number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "zone": {
+        "name": "Zone {number}"
+      },
+      "fire": {
+        "name": "Incendie"
+      },
+      "intrusion": {
+        "name": "Intrusion"
+      },
+      "panic": {
+        "name": "Panique"
+      },
+      "siren": {
+        "name": "Sirène"
+      },
+      "ac_fault": {
+        "name": "Défaut secteur"
+      },
+      "battery_fault": {
+        "name": "Défaut batterie"
+      },
+      "camera_event": {
+        "name": "Événement caméra {number}"
+      }
+    },
+    "button": {
+      "virtual_input": {
+        "name": "Entrée virtuelle {number}"
+      }
+    },
+    "switch": {
+      "pg_output": {
+        "name": "Sortie PG {number}"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Impossible de se connecter à la passerelle à l'adresse {host}"
+    },
+    "write_disabled": {
+      "message": "La passerelle refuse les commandes : activez l'écriture des coils dans les réglages Modbus de la passerelle"
+    },
+    "command_failed": {
+      "message": "La passerelle n'a pas accepté la commande : {error}"
+    }
+  },
+  "issues": {
+    "write_disabled": {
+      "title": "La passerelle refuse les commandes",
+      "description": "L'AJAX Alarm Gateway à l'adresse {host} a refusé une commande car l'écriture des coils est désactivée. Ouvrez la page de réglages de la passerelle, activez l'écriture des coils dans la section Modbus et enregistrez. Le problème disparaît après la prochaine commande réussie."
+    }
+  }
+}

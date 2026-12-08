@@ -1,0 +1,39 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 5 * * 1"
+
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install pytest-homeassistant-custom-component mypy pytest-cov -e ./pyelausys_ajax
+      - name: Library tests and strict typing
+        run: |
+          python -m unittest discover -s pyelausys_ajax/tests
+          cd pyelausys_ajax && mypy
+      - name: Integration tests (every module above 95 %) and strict typing
+        run: |
+          pytest tests --cov=custom_components.elausys_ajax --cov-fail-under=95
+          mypy
