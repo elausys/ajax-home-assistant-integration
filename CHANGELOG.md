@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Diagnostics download: the gateway's address is also removed from the entry title, unique ID and
+  discovery keys.
+
 ## 1.0.1
 
 - Brand folder: images only, as Home Assistant requires.

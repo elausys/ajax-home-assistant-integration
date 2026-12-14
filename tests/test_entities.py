@@ -2,6 +2,8 @@
 
 import asyncio
 from datetime import timedelta
+import json
+from types import MappingProxyType
 from typing import Any
 from unittest.mock import patch
 
@@ -14,6 +16,7 @@ from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
+from homeassistant.helpers.discovery_flow import DiscoveryKey
 from homeassistant.util import dt as dt_util
 
 from custom_components.elausys_ajax import async_remove_config_entry_device
@@ -256,10 +259,16 @@ async def test_devices(hass: HomeAssistant, fake_gateway: Any) -> None:
 async def test_diagnostics(hass: HomeAssistant, hass_client: Any, fake_gateway: Any) -> None:
     entry = make_entry(fake_gateway.port, mac=MAC)
     await setup_entry(hass, entry)
+    # what Home Assistant keeps for a gateway found by DHCP
+    discovery_key = DiscoveryKey(domain="dhcp", key=MAC, version=1)
+    hass.config_entries.async_update_entry(entry, discovery_keys=MappingProxyType({"dhcp": (discovery_key,)}))
     result = await get_diagnostics_for_config_entry(hass, hass_client, entry)
 
     assert result["entry"]["data"]["host"] == "**REDACTED**"
     assert result["entry"]["data"]["mac"] == "**REDACTED**"
+    text = json.dumps(result)
+    assert "127.0.0.1" not in text
+    assert MAC not in text
     assert result["last_update_success"] is True
     assert result["capabilities"] == {"areas": 4, "zones": 96, "pg_outputs": 32, "virtual_inputs": 16}
     assert len(result["snapshot"]["zones"]) == 96

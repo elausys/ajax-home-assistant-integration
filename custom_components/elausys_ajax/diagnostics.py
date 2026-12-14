@@ -11,7 +11,8 @@ from homeassistant.core import HomeAssistant
 
 from .coordinator import AjaxConfigEntry
 
-TO_REDACT = {CONF_HOST, CONF_MAC}
+# The title, the unique ID and the DHCP discovery keys carry the address too.
+TO_REDACT = {CONF_HOST, CONF_MAC, "title", "unique_id", "discovery_keys"}
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: AjaxConfigEntry) -> dict[str, Any]:
