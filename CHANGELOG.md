@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Brand folder: images only, as Home Assistant requires.
+- `pyelausys-ajax` 1.0.1: documentation only, no change of behaviour.
+
 ## 1.0.0
 
 First public release.
